@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Experience } from "@/content/types";
-import { LinkPill, TechList } from "./ui";
+import { LinkPill, Rich, TechList } from "./ui";
 
 export function ExperienceItem({ item, compact = false }: { item: Experience; compact?: boolean }) {
   return (
@@ -20,7 +20,9 @@ export function ExperienceItem({ item, compact = false }: { item: Experience; co
         <>
           <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-fg-muted marker:text-fg-subtle">
             {item.highlights.map((h) => (
-              <li key={h}>{h}</li>
+              <li key={h}>
+                <Rich text={h} />
+              </li>
             ))}
           </ul>
           <div className="mt-5">

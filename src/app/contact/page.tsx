@@ -5,14 +5,14 @@ import { ButtonLink, LinkPill, PageHeader, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Daksh Garg about software engineering, AI/ML and research internships and graduate roles.",
+  description: "Contact Daksh Garg about software engineering, applied AI and robotics work, collaborations and opportunities.",
   alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {
   return (
     <>
-      <PageHeader eyebrow="Contact" title="Let's talk." lead={site.availability} />
+      <PageHeader eyebrow="Contact" title="Let's talk." lead="Questions about my work, an opportunity or a collaboration — email is the quickest way to reach me." />
       <Section>
         <div className="grid gap-8 md:grid-cols-2">
           <div className="rounded-2xl border border-border bg-bg-elevated p-8">
@@ -35,7 +35,7 @@ export default function ContactPage() {
                 <LinkPill key={s.href} link={s} />
               ))}
             </div>
-            <p className="mt-6 text-sm text-fg-subtle">Based in {site.location} · open to remote, hybrid and relocation.</p>
+            <p className="mt-6 text-sm text-fg-subtle">Based in {site.location}.</p>
           </div>
         </div>
       </Section>

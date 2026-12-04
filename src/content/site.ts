@@ -14,11 +14,12 @@ export const site = {
     "Daksh Garg is a Computer Science (Data Science) student at Amity University and IIT Madras building reliable software, LLM agent pipelines and vision-guided robotic systems.",
   headline: "I build intelligent systems that work outside the demo.",
   intro:
-    "Computer Science and Data Science student with hands-on experience in backend engineering, LLM agent workflows, computer vision and robotic manipulation — from a 164-test FastAPI service to a vision-guided 7-DOF arm.",
+    "Computer Science and Data Science student with hands-on experience in **backend engineering**, **LLM agent workflows**, **computer vision** and **robotic manipulation** — from a **164-test FastAPI service** to a **vision-guided 7-DOF arm**.",
   location: "New Delhi, India",
   email: "dgav3105@gmail.com",
   resume: "/resume/Daksh_Garg_Resume.pdf",
-  availability: "Open to SDE, AI/ML engineering and research internships and graduate roles for 2027.",
+  /** One-line positioning used in the footer and contact page. */
+  tagline: "Software engineering, applied AI and robotics — built carefully, tested properly.",
   photo: {
     src: "/images/profile/daksh-garg-headshot.jpg",
     alt: "Daksh Garg in a yellow jacket, seated on a green sofa",
@@ -39,7 +40,7 @@ export const nav = [
   { href: "/experience/", label: "Experience" },
   { href: "/research/", label: "Research" },
   { href: "/skills/", label: "Skills" },
-  { href: "/workflow/", label: "Workflow" },
+  { href: "/certifications/", label: "Certifications" },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
 ] as const;

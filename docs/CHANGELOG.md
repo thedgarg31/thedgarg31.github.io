@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — 2026-12-04
+- New /certifications/ page (recognition highlights + 11 certifications) linked from the main navigation; home page shows a short certification list.
+- Removed the "Open to…" availability line under the photo, in the footer, on the contact page and in the home CTA.
+- About page: "How I work" traits, interests and spoken languages (English, Hindi; elementary Korean, French, Sanskrit).
+- Key numbers and outcomes are emphasised in the hero intro and experience bullets (`Rich` helper, `**text**` in content).
+- Updated one-page résumé: order-book engine project, portfolio link, WINNIIO spelling, namel3ss PR #40.
+
 ## 1.0.0 — 2026-12-04
 - Initial release: home, projects (filterable) with 8 case studies, research (EIU Vietnam) with gallery and lightbox, experience timeline, skills, education and certifications, engineering workflow, about and contact.
 - Dark/light theme, SEO metadata, JSON-LD, sitemap, robots, Open Graph image.

@@ -65,6 +65,7 @@ const personJsonLd = {
     { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Madras" },
   ],
   knowsAbout: ["Software engineering", "Machine learning", "LLM agents", "Computer vision", "Robotics", "ROS2"],
+  knowsLanguage: ["English", "Hindi", "Korean", "French", "Sanskrit"],
   sameAs: socials.filter((s) => s.kind !== "email").map((s) => s.href),
 };
 

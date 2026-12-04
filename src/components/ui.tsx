@@ -8,6 +8,27 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
+/**
+ * Renders a content string with **double-asterisk** spans as emphasised text,
+ * so key numbers and outcomes stand out without hard-coding markup in content files.
+ */
+export function Rich({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.startsWith("**") && part.endsWith("**") ? (
+          <strong key={i} className="font-semibold text-fg">
+            {part.slice(2, -2)}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 /** Small mono label above headings. */
 export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{children}</p>;

@@ -103,8 +103,11 @@ export interface EducationEntry {
 export interface Certification {
   title: string;
   issuer: string;
-  date: string;
+  /** Omit when the issue date is not known — never guess one. */
+  date?: string;
   description: string;
+  /** Shown in the short list on the home page. */
+  highlight?: boolean;
   /** Only set when a real verification URL exists. */
   verifyUrl?: string;
 }
@@ -116,4 +119,10 @@ export interface OpenSourceContribution {
   prUrl: string;
   status: "merged";
   summary: string;
+}
+
+export interface Achievement {
+  title: string;
+  detail: string;
+  year: string;
 }

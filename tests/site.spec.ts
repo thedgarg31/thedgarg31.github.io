@@ -9,6 +9,7 @@ const routes = [
   "/research/",
   "/skills/",
   "/education/",
+  "/certifications/",
   "/workflow/",
   "/about/",
   "/contact/",

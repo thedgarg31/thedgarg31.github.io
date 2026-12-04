@@ -8,7 +8,7 @@ export function SiteFooter() {
       <Container className="grid gap-10 py-12 sm:grid-cols-[1.4fr_1fr]">
         <div>
           <p className="font-display text-2xl text-fg">Let&apos;s build something reliable.</p>
-          <p className="mt-2 max-w-md text-sm text-fg-muted">{site.availability}</p>
+          <p className="mt-2 max-w-md text-sm text-fg-muted">{site.tagline}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             {socials.map((s) => (
               <LinkPill key={s.href} link={s} />
@@ -24,11 +24,16 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/education/" className="text-fg-muted hover:text-fg">
-                Education
-              </Link>
-            </li>
+            {[
+              { href: "/education/", label: "Education" },
+              { href: "/workflow/", label: "Workflow" },
+            ].map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="text-fg-muted hover:text-fg">
+                  {n.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </Container>

@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, BadgeCheck, Download } from "lucide-react";
 import { highlights, site, socials } from "@/content/site";
 import { experience } from "@/content/experience";
 import { featuredProjects, openSource } from "@/content/projects";
 import { research } from "@/content/research";
-import { ButtonLink, Container, Eyebrow, LinkPill, MetricGrid, Section } from "@/components/ui";
+import { certifications } from "@/content/profile";
+import { ButtonLink, Container, Eyebrow, LinkPill, MetricGrid, Rich, Section } from "@/components/ui";
 import { ProjectCard } from "@/components/project-card";
 import { ExperienceItem } from "@/components/experience-item";
 
@@ -19,7 +20,9 @@ export default function Home() {
           <div className="animate-fade-up">
             <Eyebrow>{site.role}</Eyebrow>
             <h1 className="mt-5 font-display text-5xl leading-[1.04] text-fg sm:text-7xl">{site.headline}</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted">{site.intro}</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted">
+              <Rich text={site.intro} />
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/projects/" variant="primary">
                 View projects <ArrowRight aria-hidden className="size-4" />
@@ -39,9 +42,6 @@ export default function Home() {
             <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-bg-elevated">
               <Image src={site.photo.src} alt={site.photo.alt} fill priority sizes="(min-width: 1024px) 384px, 90vw" className="object-cover" />
             </div>
-            <p className="mt-3 flex items-center gap-2 font-mono text-xs text-fg-subtle">
-              <span aria-hidden className="size-2 rounded-full bg-success" /> {site.availability}
-            </p>
           </div>
         </Container>
       </section>
@@ -120,13 +120,43 @@ export default function Home() {
         </ul>
       </Section>
 
+      {/* Certifications */}
+      <Section
+        eyebrow="Certifications"
+        title="Learning beyond the syllabus."
+        lead="Selected programmes and courses — Amazon, IIT, NPTEL and KOSME."
+        className="border-t border-border"
+      >
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {certifications
+            .filter((c) => c.highlight)
+            .map((c) => (
+              <li key={c.title} className="flex gap-3 rounded-xl border border-border bg-bg-elevated p-5">
+                <BadgeCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
+                <div>
+                  <p className="font-medium text-fg">{c.title}</p>
+                  <p className="mt-1 text-sm text-fg-muted">
+                    {c.issuer}
+                    {c.date && <span className="text-fg-subtle"> · {c.date}</span>}
+                  </p>
+                </div>
+              </li>
+            ))}
+        </ul>
+        <Link href="/certifications/" className="mt-8 inline-flex items-center gap-1 text-sm text-accent hover:underline">
+          All certifications and recognition <ArrowRight aria-hidden className="size-3.5" />
+        </Link>
+      </Section>
+
       {/* CTA */}
       <Section className="border-t border-border">
         <div className="rounded-2xl border border-border bg-bg-elevated p-8 sm:p-12">
           <h2 className="max-w-2xl font-display text-3xl leading-tight text-fg sm:text-4xl">
-            Hiring for software, AI/ML or research roles?
+            Building something where correctness and performance matter?
           </h2>
-          <p className="mt-4 max-w-2xl text-fg-muted">{site.availability}</p>
+          <p className="mt-4 max-w-2xl text-fg-muted">
+            I&apos;d be glad to talk about software engineering, applied AI or robotics work. My résumé has the short version.
+          </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink href={`mailto:${site.email}`} variant="primary">
               Email me

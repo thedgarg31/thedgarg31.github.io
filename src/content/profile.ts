@@ -1,4 +1,4 @@
-import type { Certification, EducationEntry, SkillGroup } from "./types";
+import type { Achievement, Certification, EducationEntry, SkillGroup } from "./types";
 
 /**
  * Skills, education and certifications.
@@ -112,36 +112,68 @@ export const education: EducationEntry[] = [
   },
 ];
 
+/**
+ * Certifications, newest first. Sources: LinkedIn "Licenses & certifications" and the résumé (Dec 2026).
+ * Entries without a known issue date leave `date` out rather than guessing.
+ */
 export const certifications: Certification[] = [
+  {
+    title: "Korea Business Culture (KBC) Training Program",
+    issuer: "KOSME (Korea SMEs and Startups Agency) × Amity University",
+    date: "Aug 2026",
+    description:
+      "Certified — one of 51 certified out of 200 participants. 16+ hours on business Korean and workplace ethics, AI tools for documentation, presentation and negotiation, and cross-cultural teamwork.",
+    highlight: true,
+  },
+  {
+    title: "Applied Vibe Coding",
+    issuer: "IIT Madras — Centre for Outreach and Digital Education",
+    date: "Nov 2025",
+    description: "Workshop on structured, AI-assisted software development, clean code and maintainable design.",
+  },
   {
     title: "Amazon ML Summer School 2025",
     issuer: "Amazon",
     date: "Aug 2025",
-    description: "Selected participant. Supervised and unsupervised learning, deep neural networks, generative AI and LLMs, sequential models, causal inference and reinforcement learning.",
+    description:
+      "Selected participant. Supervised and unsupervised learning, deep neural networks, generative AI and LLMs, sequential models, causal inference and reinforcement learning.",
+    highlight: true,
   },
   {
     title: "Hands-on Workshop on Generative AI Agents & Workflow Automation",
     issuer: "NPTEL+ · IIT Bombay & IIT Madras",
     date: "Jun 2025",
     description: "Practical projects with generative AI agents and workflow automation, conducted by Prof. Ramkumar Rajendran (IIT Bombay).",
+    highlight: true,
   },
   {
-    title: "Korea Business Culture (KBC) Training Program",
-    issuer: "KOSME (Korea SMEs and Startups Agency) × Amity University",
-    date: "Aug 2026",
-    description: "16+ hours across four sessions: business Korean and work ethics, AI tools for documentation, presentation and negotiation, and teamwork.",
+    title: "GSSoC 2025 — Tech Contributor",
+    issuer: "GirlScript Foundation",
+    date: "Jun 2025",
+    description: "Badge for merged open-source contributions.",
   },
   {
-    title: "Applied Vibe Coding",
-    issuer: "IIT Madras — Centre for Outreach and Digital Education",
-    date: "Nov 2025",
-    description: "Workshop on structured, AI-assisted software development.",
+    title: "Hands-on AI for Real-World Applications",
+    issuer: "IIT Kharagpur",
+    description: "Three-month course on applying AI to practical problems.",
+    highlight: true,
+  },
+  {
+    title: "Python for Data Science",
+    issuer: "NPTEL · IIT Madras",
+    description: "NPTEL online course on Python for data science, offered by IIT Madras.",
+  },
+  {
+    title: "Unboxing Generative AI with LLMs",
+    issuer: "NPTEL",
+    description: "NPTEL online course on large language models and generative AI.",
   },
   {
     title: "Data Structures in C++",
     issuer: "Coding Ninjas",
     date: "Oct 2024",
     description: "Arrays to graphs, dynamic programming, hashing, heaps and complexity analysis.",
+    highlight: true,
   },
   {
     title: "Operating Systems",
@@ -150,9 +182,28 @@ export const certifications: Certification[] = [
     description: "Processes and threads, scheduling, concurrency, deadlocks, memory and file systems.",
   },
   {
-    title: "GSSoC 2025 — Tech Contributor",
-    issuer: "GirlScript Foundation",
-    date: "2025",
-    description: "Badge for merged open-source contributions.",
+    title: "Introduction to C++",
+    issuer: "Coding Ninjas",
+    date: "Jul 2024",
+    description: "C++ syntax, object-oriented programming, pointers and memory.",
   },
 ];
+
+/** Recognition — each item is backed by the résumé, a certificate or a public record. */
+export const achievements: Achievement[] = [
+  { title: "2nd of 32 interns", detail: "WINNIIO AB internship cohort, with a 9.5 / 10 review evaluation.", year: "2026" },
+  { title: "1 of 51 certified out of 200", detail: "KOSME Korea Business Culture programme.", year: "2026" },
+  { title: "Selected participant", detail: "Amazon ML Summer School 2025.", year: "2025" },
+  { title: "Merged open-source pull requests", detail: "namel3ss, CinderPeak and LifeAtlas, plus the GSSoC 2025 Tech Contributor badge.", year: "2025–26" },
+  { title: "Punjab & Sind Bank Hackathon", detail: "Designed a cybersecurity-focused banking app for PSB.", year: "Hackathon" },
+  { title: "Samsung InnovateX · CyberCup", detail: "Hackathon participant.", year: "Hackathons" },
+];
+
+/** Spoken languages. */
+export const languages = [
+  { name: "English", level: "Professional working proficiency" },
+  { name: "Hindi", level: "Native" },
+  { name: "Korean", level: "Elementary" },
+  { name: "French", level: "Elementary" },
+  { name: "Sanskrit", level: "Elementary" },
+] as const;

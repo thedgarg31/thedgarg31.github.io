@@ -17,9 +17,9 @@ export const experience: Experience[] = [
     summary:
       "Worked on a vision-guided robotic grasping framework for a Kassow KR0810 7-DOF collaborative arm, combining RGB-D perception, ROS2 and reinforcement learning. Co-authored the internship research report; a manuscript is in preparation.",
     highlights: [
-      "Built the perception loop: YOLO11s detection on Intel RealSense D435 colour frames, with object centres passed to ROS2 Humble control nodes.",
-      "Converted 2D detections to 3D (X, Y, Z) camera coordinates using the pinhole model, a 5×5 depth region-of-interest median and a 20-frame deque average to suppress noisy depth.",
-      "Ran Soft Actor-Critic reaching experiments in MuJoCo: after 300k timesteps the policy reached all 99 randomised test goals in simulation with a mean position error of 2.59 cm.",
+      "Built the perception loop: **YOLO11s detection on Intel RealSense D435** colour frames, with object centres passed to **ROS2 Humble** control nodes.",
+      "Converted **2D detections to 3D (X, Y, Z) camera coordinates** using the pinhole model, a 5×5 depth region-of-interest median and a 20-frame deque average to suppress noisy depth.",
+      "Ran Soft Actor-Critic reaching experiments in MuJoCo: after 300k timesteps the policy reached **all 99 randomised test goals** in simulation with a **mean position error of 2.59 cm**.",
       "Studied eye-in-hand (Tsai) calibration, Modbus TCP vs PROFINET vs ROS2 trade-offs, and an occlusion-recovery search behaviour.",
     ],
     stack: ["Python", "ROS2 Humble", "YOLO11s", "Intel RealSense D435", "OpenCV", "MuJoCo", "Stable-Baselines3 (SAC)", "Ubuntu 22.04"],
@@ -43,10 +43,10 @@ export const experience: Experience[] = [
     summary:
       "Contributed to the LPI backend — a FastAPI + Supabase service that turns a user's goals and activity signals into AI recommendations — working through pull requests and code review in a 32-intern cohort.",
     highlights: [
-      "Built a 7-node LangGraph orchestration pipeline (fetch → classify → reason → validate → enrich → fallback → finalise) that always returns three recommendation cards, even when the LLM or Supabase fails.",
-      "Expanded the pytest suite from 21 to 164 passing tests, with 63/63 integration tests across Goals, Signals, Recommendations and Webhooks.",
+      "Built a **7-node LangGraph orchestration pipeline** (fetch → classify → reason → validate → enrich → fallback → finalise) that **always returns three recommendation cards**, even when the LLM or Supabase fails.",
+      "Expanded the pytest suite **from 21 to 164 passing tests**, with **63/63 integration tests** across Goals, Signals, Recommendations and Webhooks.",
       "Found and fixed a wrong HTTP 422 constant that surfaced as 500 errors, and a rate-limit state leak that caused 429s midway through the suite.",
-      "Implemented an HMAC-SHA256 verified webhook for ZeroClaw security-scan events with constant-time signature checks and database-level deduplication.",
+      "Implemented an **HMAC-SHA256 verified webhook** for ZeroClaw security-scan events with constant-time signature checks and database-level deduplication.",
     ],
     stack: ["Python", "FastAPI", "LangGraph", "Supabase", "PostgreSQL", "pytest", "GitHub Actions"],
     metrics: [

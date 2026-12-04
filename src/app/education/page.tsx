@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { certifications, education } from "@/content/profile";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { education } from "@/content/profile";
 import { PageHeader, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Education & Certifications",
-  description: "B.Tech in Computer Science (Data Science) at Amity University and BS in Data Science and Applications at IIT Madras, plus certifications.",
+  title: "Education",
+  description: "B.Tech in Computer Science (Data Science) at Amity University and BS in Data Science and Applications at IIT Madras, studied in parallel.",
   alternates: { canonical: "/education/" },
 };
 
@@ -32,24 +34,10 @@ export default function EducationPage() {
           ))}
         </ul>
       </Section>
-      <Section eyebrow="Certifications" title="Programmes and courses" className="border-t border-border">
-        <ul className="divide-y divide-border rounded-xl border border-border">
-          {certifications.map((c) => (
-            <li key={c.title} className="grid gap-2 p-5 sm:grid-cols-[1fr_auto]">
-              <div>
-                <h3 className="font-medium text-fg">{c.title}</h3>
-                <p className="text-sm text-fg-muted">{c.issuer}</p>
-                <p className="mt-2 text-sm leading-relaxed text-fg-subtle">{c.description}</p>
-                {c.verifyUrl && (
-                  <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-accent hover:underline">
-                    Verify<span className="sr-only"> {c.title} (opens in a new tab)</span>
-                  </a>
-                )}
-              </div>
-              <p className="font-mono text-xs text-fg-subtle sm:text-right">{c.date}</p>
-            </li>
-          ))}
-        </ul>
+      <Section className="border-t border-border">
+        <Link href="/certifications/" className="inline-flex items-center gap-1 text-accent hover:underline">
+          Certifications and recognition <ArrowRight aria-hidden className="size-4" />
+        </Link>
       </Section>
     </>
   );
