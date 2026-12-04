@@ -33,6 +33,9 @@ export const projects: Project[] = [
       { label: "PR #42", href: "https://github.com/LifeAtlas/lpi-platform/pull/42", kind: "pr" },
       { label: "PR #53", href: "https://github.com/LifeAtlas/lpi-platform/pull/53", kind: "pr" },
     ],
+    gallery: [
+      { src: "/images/projects/lifeatlas-review-scorecard.jpg", alt: "LPI internship review card: combined score 9.5 out of 10, rank 2 of 32, with sub-scores for code quality, substance, completion, rigor, collaboration, output and git consistency", width: 1330, height: 560, caption: "End-of-internship review: 9.5/10, ranked 2nd of 32 interns on git and PR evidence" },
+    ],
     sections: [
       {
         heading: "Problem",
@@ -145,6 +148,14 @@ export const projects: Project[] = [
       { label: "Frontend (fork)", href: "https://github.com/thedgarg31/one-for-all-web", kind: "github" },
       { label: "PR #9", href: "https://github.com/OFA-Labs/one-for-all-web/pull/9", kind: "pr" },
     ],
+    cover: { src: "/images/projects/ofa-home-orb.jpg", alt: "ONE FOR ALL home screen with the voice orb and a prompt asking what it can take off your hands", width: 1440, height: 810 },
+    gallery: [
+      { src: "/images/projects/ofa-dictation-listening.jpg", alt: "Caps Lock dictation settings page with the listening pill active", width: 1440, height: 1000, caption: "Caps Lock dictation preview (team UI) — my PR #9 added the Caps Lock browser extension that triggers the agent" },
+      { src: "/images/projects/ofa-dictation-consent.jpg", alt: "Consent dialog explaining what Caps Lock dictation can and cannot access before it is turned on", width: 1440, height: 1000, caption: "Explicit consent before dictation is switched on (team UI)" },
+      { src: "/images/projects/ofa-dictation-mobile.jpg", alt: "Caps Lock dictation preview on a mobile screen", width: 375, height: 900, caption: "Dictation preview on mobile (team UI)" },
+      { src: "/images/projects/ofa-assistant.jpg", alt: "Assistant screen with the animated voice character", width: 1440, height: 1000, caption: "Assistant view (team UI)" },
+      { src: "/images/projects/ofa-connections.jpg", alt: "Connections page listing browser, laptop, Google Drive and GitHub integrations", width: 1440, height: 1000, caption: "Connections — where the user grants the agent access (team UI)" },
+    ],
     sections: [
       {
         heading: "Problem",
@@ -185,6 +196,12 @@ export const projects: Project[] = [
       { value: "357", label: "automated tests" },
     ],
     links: [{ label: "Source", href: "https://github.com/thedgarg31/essaylens-ai-detector", kind: "github" }],
+    cover: { src: "/images/projects/essaylens-results.jpg", alt: "EssayLens analysis results: overall Mixed / Uncertain assessment, an annotated essay with passages highlighted as human-like, uncertain or suspicious, and per-passage perplexity, burstiness, vocabulary and repetition scores", width: 1440, height: 1300 },
+    gallery: [
+      { src: "/images/projects/essaylens-results.jpg", alt: "EssayLens results view with annotated passages and per-passage signals", width: 1440, height: 1300, caption: "Passage-level results on the built-in sample essay — every flag shows the signals behind it" },
+      { src: "/images/projects/essaylens-analyzer.jpg", alt: "EssayLens analyzer page with an essay input box", width: 1440, height: 1000, caption: "Analyzer input" },
+      { src: "/images/projects/essaylens-methodology.jpg", alt: "EssayLens methodology page explaining why detection is hard and how each signal works", width: 1440, height: 1300, caption: "Methodology page — what each signal means and where it fails" },
+    ],
     sections: [
       {
         heading: "Problem",
@@ -229,6 +246,7 @@ export const projects: Project[] = [
       { label: "Source", href: "https://github.com/thedgarg31/paperdoc", kind: "github" },
       { label: "Live demo", href: "https://paperdoc-mh.onrender.com", kind: "demo" },
     ],
+    cover: { src: "/images/projects/paperdoc-dashboard.jpg", alt: "PaperDoc dashboard with the research workflow: validate dataset, train teacher, run NSGA-II, export card", width: 1440, height: 720 },
     sections: [
       {
         heading: "Problem",
@@ -385,6 +403,11 @@ export const projects: Project[] = [
     links: [
       { label: "Source", href: "https://github.com/thedgarg31/starry-tales-adventure", kind: "github" },
       { label: "Live site", href: "https://starry-tales-adventure.vercel.app", kind: "demo" },
+    ],
+    cover: { src: "/images/projects/storyscape-library.jpg", alt: "StoryScape story library with illustrated story cards and genre filters", width: 1440, height: 900 },
+    gallery: [
+      { src: "/images/projects/storyscape-reader.jpg", alt: "StoryScape reader showing an illustrated page of The Wise Crow and the Pot", width: 1440, height: 900, caption: "Reader with illustrated pages" },
+      { src: "/images/projects/storyscape-world-map.jpg", alt: "StoryScape world map of famous authors", width: 1440, height: 900, caption: "World map of authors" }
     ],
     sections: [
       {

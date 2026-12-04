@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — 2026-12-04
+
+- Project screenshots: ONE FOR ALL, EssayLens, PaperDoc and StoryScape now have covers and galleries taken from the real apps (live sites or a local build).
+- LifeAtlas: end-of-internship review card (9.5/10, rank 2 of 32) as evidence.
+- Captions mark team-built UI separately from my own work.
+
 ## 1.2.0 — 2026-12-04
 - New /certifications/ page (recognition highlights + 11 certifications) linked from the main navigation; home page shows a short certification list.
 - Removed the "Open to…" availability line under the photo, in the footer, on the contact page and in the home CTA.
