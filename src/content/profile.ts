@@ -196,7 +196,7 @@ export const achievements: Achievement[] = [
   { title: "Selected participant", detail: "Amazon ML Summer School 2025.", year: "2025" },
   { title: "Merged open-source pull requests", detail: "namel3ss, CinderPeak and LifeAtlas, plus the GSSoC 2025 Tech Contributor badge.", year: "2025–26" },
   { title: "Punjab & Sind Bank Hackathon", detail: "Designed a cybersecurity-focused banking app for PSB.", year: "Hackathon" },
-  { title: "Samsung InnovateX · CyberCup", detail: "Hackathon participant.", year: "Hackathons" },
+  { title: "Samsung EnnovateX · CyberCup", detail: "Hackathon participant.", year: "Hackathons" },
 ];
 
 /** Spoken languages. */
