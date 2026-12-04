@@ -55,7 +55,7 @@ export default function Home() {
       <Section
         eyebrow="Selected work"
         title="Projects with real engineering behind them."
-        lead="Two internships and three independent projects — each with tests, documentation and a clear account of what I built."
+        lead="Two internships and four independent projects — each with tests, documentation and a clear account of what I built."
         className="border-t border-border"
       >
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

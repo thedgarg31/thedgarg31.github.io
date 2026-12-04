@@ -291,6 +291,61 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "orderbook-engine",
+    title: "Low-Latency Order Book & Matching Engine",
+    tagline: "A C++20 limit order book with price-time priority, O(1) cancel and no heap allocation on the hot path — about 16 million mixed operations per second.",
+    categories: ["Software Engineering", "Backend"],
+    stack: ["C++20", "CMake", "GoogleTest", "Google Benchmark", "AddressSanitizer", "GitHub Actions"],
+    context: "Independent systems project",
+    period: "2026",
+    featured: true,
+    team: "solo",
+    myContribution: ["Designed and implemented the engine, data structures, test suite, benchmarks, latency harness and CI on my own."],
+    metrics: [
+      { value: "16.4M", label: "mixed ops / second", note: "1M-op synthetic flow, GitHub Actions runner" },
+      { value: "111 ns", label: "p50 limit-order latency", note: "p99 351 ns, same run" },
+      { value: "54 ns", label: "add + cancel", note: "Google Benchmark, empty book" },
+      { value: "0", label: "hot-path allocations", note: "all memory reserved up front" },
+    ],
+    links: [{ label: "Source", href: "https://github.com/thedgarg31/orderbook-engine", kind: "github" }],
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "Exchanges and trading firms match buy and sell orders in a limit order book. The interesting engineering is doing it correctly — strict price-time priority, partial fills, IOC/FOK and modify rules — while keeping every operation in the tens-to-hundreds of nanoseconds.",
+        ],
+      },
+      {
+        heading: "Design",
+        bullets: [
+          "Prices as int64 ticks; each side is a flat array of price levels indexed by price, so finding a level is a subtraction.",
+          "Orders at a level form an intrusive doubly-linked FIFO: O(1) append and O(1) unlink from anywhere.",
+          "Open-addressing id map (linear probing, Fibonacci hashing, backward-shift deletion) for O(1) cancel and modify.",
+          "Preallocated object pool and cached best bid/ask with sentinels — no allocator calls after construction.",
+        ],
+      },
+      {
+        heading: "Testing",
+        body: [
+          "GoogleTest covers matching edge cases and every reject path, and each test re-validates every link and cached total in the book. A randomised differential test runs 100,000 operations through both the engine and a simple std::map reference book and requires identical trades and depth. CI also runs the suite under AddressSanitizer and UndefinedBehaviorSanitizer.",
+        ],
+      },
+      {
+        heading: "Results",
+        body: [
+          "On a GitHub Actions runner (AMD EPYC 7763, GCC 15, -O3) a 1M-operation mixed flow ran at 16.4M ops/s, with limit-order latency of 111 ns at p50 and 351 ns at p99. Shared runners are noisy, so the README reports these as orders of magnitude and links the exact CI run.",
+        ],
+      },
+      {
+        heading: "Next steps",
+        bullets: [
+          "Lock-free single-producer/single-consumer queue between a gateway thread and the matching thread, each pinned to its own core.",
+          "Bitmap of non-empty price levels to make the best-price search O(1) amortised in sparse books.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "reel-traffic-classifier",
     title: "Reel vs Non-Reel Traffic Classifier",
     tagline: "Real-time, on-device classification of short-video traffic from packet metadata only — no payload inspection.",

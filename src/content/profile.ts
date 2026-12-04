@@ -11,7 +11,7 @@ export const skillGroups: SkillGroup[] = [
     description: "Python is my daily driver; C++ is where I practise data structures and performance.",
     items: [
       { name: "Python", note: "FastAPI services, ML pipelines, ROS2 nodes" },
-      { name: "C++", note: "DSA, CI work on a C++ graph library" },
+      { name: "C++", note: "Low-latency order-book engine, DSA, CI work on a C++ graph library" },
       { name: "TypeScript / JavaScript", note: "Next.js and React frontends" },
       { name: "SQL", note: "PostgreSQL, SQLite, schema design" },
       { name: "Java" },

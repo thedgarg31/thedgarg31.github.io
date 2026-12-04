@@ -101,7 +101,7 @@ npx serve out      # preview the exact production output
 
 ## 14. Testing
 
-146 Playwright checks across desktop and mobile viewports: every route returns 200 with one `<h1>`, title, description and canonical link; no console errors; every image loads with alt text; internal links resolve; no serious or critical axe (WCAG 2.1 AA) violations; résumé, sitemap and robots are served; filter, theme toggle and lightbox behave. See [docs/TESTING.md](docs/TESTING.md).
+154 Playwright checks across desktop and mobile viewports: every route returns 200 with one `<h1>`, title, description and canonical link; no console errors; every image loads with alt text; internal links resolve; no serious or critical axe (WCAG 2.1 AA) violations; résumé, sitemap and robots are served; filter, theme toggle and lightbox behave. See [docs/TESTING.md](docs/TESTING.md).
 
 ## 15. Deployment
 
