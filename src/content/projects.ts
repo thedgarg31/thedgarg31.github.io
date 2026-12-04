@@ -1,0 +1,417 @@
+import type { OpenSourceContribution, Project } from "./types";
+
+/**
+ * Projects and case studies.
+ * Every number below comes from the project's own README, test output, research report or merged PR.
+ * `myContribution` always separates Daksh's work from team work.
+ */
+export const projects: Project[] = [
+  {
+    slug: "lifeatlas-recommendation-engine",
+    title: "LifeAtlas — Agentic Recommendation Engine",
+    tagline: "A seven-node LangGraph pipeline behind FastAPI that always returns three useful recommendations — even when the LLM or database fails.",
+    categories: ["AI/ML", "Backend", "Software Engineering"],
+    stack: ["Python", "FastAPI", "LangGraph", "Supabase", "PostgreSQL", "pytest", "GitHub Actions"],
+    context: "Internship · WINNIIO AB",
+    period: "May – Jul 2026",
+    featured: true,
+    team: "team",
+    myContribution: [
+      "Designed and built the agent orchestration pipeline and its guaranteed fallback path (PR #33).",
+      "Wrote the end-to-end integration tests and architecture diagrams for Goals × Signals × Recommendations (PR #42).",
+      "Built the ZeroClaw security webhook: HMAC-SHA256 verification, payload normaliser, deduplication (PR #53).",
+    ],
+    metrics: [
+      { value: "21 → 164", label: "pytest tests", note: "suite size before and after my work" },
+      { value: "63 / 63", label: "integration tests passing" },
+      { value: "12", label: "PRs merged after code review" },
+      { value: "2nd / 32", label: "intern ranking (9.5/10 review)" },
+    ],
+    links: [
+      { label: "My fork (staging)", href: "https://github.com/thedgarg31/lpi-platform", kind: "github" },
+      { label: "PR #33", href: "https://github.com/LifeAtlas/lpi-platform/pull/33", kind: "pr" },
+      { label: "PR #42", href: "https://github.com/LifeAtlas/lpi-platform/pull/42", kind: "pr" },
+      { label: "PR #53", href: "https://github.com/LifeAtlas/lpi-platform/pull/53", kind: "pr" },
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "LifeAtlas turns a user's goals and activity signals (GitHub events, manual logs, partner streams) into a short list of next actions grounded in the SMILE methodology.",
+          "The recommendation endpoint depended on an LLM call and a Supabase query. Either could fail or return malformed output, and the product requirement was strict: the user must always see exactly three cards.",
+        ],
+      },
+      {
+        heading: "Architecture",
+        body: [
+          "The pipeline is a LangGraph state machine. Each node reads and writes a shared typed state, so a new step can be added without touching existing nodes.",
+        ],
+        bullets: [
+          "fetch — load goals and signals; on a database error, route straight to fallback",
+          "classify — bucket goals by SMILE phase and urgency",
+          "reason — ask the LLM for candidate actions",
+          "validate — schema-check the LLM output; mark invalid instead of raising",
+          "enrich — attach source goal IDs and SMILE reasoning for traceability",
+          "fallback — deterministic cold-start cards when anything upstream failed",
+          "finalise — the last line of defence: always emit exactly three cards",
+        ],
+      },
+      {
+        heading: "Why LangGraph",
+        body: [
+          "A plain chain of function calls hides failure handling in try/except blocks. Modelling the flow as a graph made each failure path an explicit, testable edge — validate → fallback is a route you can assert on, not a side effect.",
+        ],
+      },
+      {
+        heading: "Testing and validation",
+        bullets: [
+          "Unit tests per node with the LLM and database stubbed, including forced failures for every upstream step.",
+          "Integration tests across Goals, Signals, Recommendations and Webhooks: 63/63 passing.",
+          "Debugging the suite surfaced two real bugs: an HTTP 422 constant that produced 500s, and rate-limiter state leaking between tests and causing 429s.",
+        ],
+      },
+      {
+        heading: "Security work",
+        bullets: [
+          "Webhook requests are verified with HMAC-SHA256 over the raw body using a constant-time comparison.",
+          "Events are normalised into a single schema and deduplicated at the database level, so retries from the sender are idempotent.",
+        ],
+      },
+      {
+        heading: "What I learned",
+        bullets: [
+          "Reliability is a design property: deciding the failure behaviour first made the happy path simpler.",
+          "Working in a shared codebase — small PRs, review feedback, and keeping CI green for 31 other interns.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "vision-guided-grasping",
+    title: "Vision-Guided Robotic Grasping",
+    tagline: "RGB-D perception, ROS2 and Soft Actor-Critic on a real Kassow KR0810 7-DOF collaborative arm.",
+    categories: ["Robotics", "Research", "AI/ML"],
+    stack: ["Python", "ROS2 Humble", "YOLO11s", "RealSense D435", "OpenCV", "MuJoCo", "SAC"],
+    context: "Research internship · EIU, Vietnam",
+    period: "May – Jul 2026",
+    featured: true,
+    team: "team",
+    myContribution: [
+      "YOLO11s + RealSense perception pipeline and 2D → 3D localisation with depth smoothing.",
+      "ROS2 integration between perception and robot-control nodes.",
+      "SAC reaching experiments in MuJoCo and co-authorship of the research report.",
+    ],
+    metrics: [
+      { value: "99 / 99", label: "simulated goals reached" },
+      { value: "2.59 cm", label: "mean position error (sim)" },
+      { value: "1.46 cm", label: "best position error (sim)" },
+    ],
+    links: [
+      { label: "Code (team fork)", href: "https://github.com/thedgarg31/KASSOW", kind: "github" },
+    ],
+    cover: {
+      src: "/images/eiu/kassow-arm-workcell.jpg",
+      alt: "Kassow KR0810 collaborative arm with a RealSense camera above a parts tray in the EIU lab",
+      width: 591,
+      height: 787,
+    },
+    sections: [
+      {
+        heading: "Full write-up",
+        body: ["This project has a dedicated research page with the architecture, photographs from the lab, results and limitations."],
+      },
+    ],
+  },
+  {
+    slug: "one-for-all-voice-agent",
+    title: "ONE FOR ALL — Voice Agent",
+    tagline: "A voice-first assistant that plans a spoken task and runs it in the user's own browser, pausing for approval before anything consequential.",
+    categories: ["AI/ML", "Web Development", "Software Engineering"],
+    stack: ["Next.js 16", "React 19", "TypeScript", "LangGraph", "Pipecat", "Deepgram", "Playwright"],
+    context: "Team hackathon · Gradium × TensorTonic Voice Challenge",
+    period: "2026",
+    featured: true,
+    team: "team",
+    myContribution: [
+      "Designed the voice pipeline: Pipecat transport, Gradium speech and Deepgram Nova-3 for Hindi-English transcription, with LangGraph as the single orchestrator.",
+      "Built the Caps Lock agent extension and the 3× faster voice orb (PR #9, merged).",
+    ],
+    metrics: [
+      { value: "17", label: "frontend routes" },
+      { value: "29", label: "documented backend API contracts" },
+      { value: "94", label: "Playwright tests incl. accessibility" },
+    ],
+    links: [
+      { label: "Frontend (fork)", href: "https://github.com/thedgarg31/one-for-all-web", kind: "github" },
+      { label: "PR #9", href: "https://github.com/OFA-Labs/one-for-all-web/pull/9", kind: "pr" },
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "Most voice assistants stop at answering questions. ONE FOR ALL takes a spoken task — in English, Hindi or a mix — plans it, and carries it out in the user's own Chrome through an extension.",
+          "Acting on someone's behalf is risky, so the agent pauses for explicit approval before any consequential step such as sending or purchasing.",
+        ],
+      },
+      {
+        heading: "Architecture",
+        bullets: [
+          "Voice in: Pipecat handles the real-time audio transport; Deepgram Nova-3 transcribes code-switched Hindi-English speech.",
+          "Orchestration: a single LangGraph graph owns planning, tool calls and the approval checkpoint.",
+          "Voice out: Gradium text-to-speech.",
+          "Frontend: Next.js 16 / React 19 app with 17 routes, built against 29 documented backend contracts so the API team could work in parallel.",
+        ],
+      },
+      {
+        heading: "Testing",
+        body: ["A 94-test Playwright suite covers user journeys, responsive layouts and accessibility checks; architecture rules are enforced with dependency-cruiser in CI."],
+      },
+    ],
+  },
+  {
+    slug: "essaylens",
+    title: "EssayLens — Interpretable AI-Writing Detection",
+    tagline: "Detects AI-written admissions essays with nine measurable features and a model a human can audit — no opaque 'AI score'.",
+    categories: ["AI/ML", "Research", "Backend"],
+    stack: ["Python", "scikit-learn", "PyTorch (GPT-2 perplexity)", "FastAPI", "React", "TypeScript"],
+    context: "Independent project",
+    period: "2026",
+    featured: true,
+    team: "solo",
+    myContribution: ["Dataset construction, feature engineering, model training and evaluation, API and frontend."],
+    metrics: [
+      { value: "84.0%", label: "test accuracy (N=300)" },
+      { value: "86.2%", label: "leave-one-prompt-out accuracy" },
+      { value: "357", label: "automated tests" },
+    ],
+    links: [{ label: "Source", href: "https://github.com/thedgarg31/essaylens-ai-detector", kind: "github" }],
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "Admissions teams want to know whether an essay was AI-assisted, but most detectors return a single opaque percentage. A false accusation harms a real student, so explanations matter as much as accuracy.",
+        ],
+      },
+      {
+        heading: "Approach",
+        bullets: [
+          "Dataset: 2,000 essays — 1,000 human (PERSUADE 2.0) and 1,000 AI-generated (DAIGT V2, 13 model families) — balanced across 15 prompts.",
+          "Frozen 70/15/15 splits with text de-duplication and disjoint IDs to prevent leakage.",
+          "Nine interpretable features: GPT-2 perplexity, burstiness, vocabulary diversity, repetition and sentence statistics.",
+          "StandardScaler + logistic regression, so every prediction can be explained by its feature contributions.",
+        ],
+      },
+      {
+        heading: "Results",
+        bullets: [
+          "Test set: 84.0% accuracy, 83.97% macro F1, 11.3% human false-positive rate.",
+          "Leave-one-prompt-out across 15 folds: 86.2% ± 3.5% accuracy — higher than in-distribution, which suggests the features capture style rather than topic.",
+        ],
+      },
+      {
+        heading: "Research extension",
+        body: ["A paragraph-level AI-polishing pipeline builds a mixed-authorship dataset — student drafts lightly edited by an LLM — the realistic and hardest case for any detector."],
+      },
+    ],
+  },
+  {
+    slug: "paperdoc",
+    title: "PaperDoc — Explainable Maternal-Health AI",
+    tagline: "Distils a neural network into a fuzzy rulebook small enough to print on one A4 card for offline health workers.",
+    categories: ["AI/ML", "Research", "Web Development"],
+    stack: ["NumPy", "Fuzzy logic", "NSGA-II", "Python", "React", "Express", "MongoDB"],
+    context: "Team academic project",
+    period: "2026",
+    featured: true,
+    team: "team",
+    myContribution: ["Mamdani fuzzy inference engine, React frontend, Express API, MongoDB persistence and printable PDF cards."],
+    links: [
+      { label: "Source", href: "https://github.com/thedgarg31/paperdoc", kind: "github" },
+      { label: "Live demo", href: "https://paperdoc-mh.onrender.com", kind: "demo" },
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: ["Community health workers often triage maternal-health risk with no phone signal. A model that needs a server is useless there; a short, printed rule card is not."],
+      },
+      {
+        heading: "Approach",
+        bullets: [
+          "Teacher: a neural network written from scratch in NumPy.",
+          "Student: a Mamdani fuzzy rulebook — my component — that a person can read and apply by hand.",
+          "A custom NSGA-II genetic algorithm searches the trade-off between number of rules and agreement with the teacher, producing a Pareto frontier.",
+          "The high-risk miss rate is tracked separately: labelling a high-risk patient as low risk is a safety failure, not just an accuracy loss.",
+        ],
+      },
+      {
+        heading: "Limitations",
+        body: ["Teacher–student agreement measures distillation fidelity, not clinical performance. This is an educational prototype and is not clinically validated."],
+      },
+    ],
+  },
+  {
+    slug: "coy-discover",
+    title: "Coy Discover — Double-Blind Matching",
+    tagline: "A swipe-based discovery feature where you never learn who liked you unless the like is mutual — enforced on the server.",
+    categories: ["Software Engineering", "Web Development", "Backend"],
+    stack: ["Next.js", "TypeScript", "Prisma", "SQLite", "Vitest", "Playwright"],
+    context: "SDE intern take-home assignment",
+    period: "Dec 2026",
+    featured: false,
+    team: "solo",
+    myContribution: ["Everything: product design, API, data model, matching logic, UI and tests."],
+    metrics: [
+      { value: "47", label: "Vitest unit/API/component tests" },
+      { value: "12", label: "Playwright E2E tests" },
+    ],
+    links: [{ label: "Source", href: "https://github.com/thedgarg31/coy-discover-assignment", kind: "github" }],
+    cover: {
+      src: "/images/projects/coy-01-discover-desktop-dark.jpg",
+      alt: "Coy Discover desktop view with a profile card stack",
+      width: 1440,
+      height: 900,
+    },
+    gallery: [
+      { src: "/images/projects/coy-04-match-dark.jpg", alt: "Match celebration screen", width: 1440, height: 900 },
+      { src: "/images/projects/coy-07-mobile-discover.jpg", alt: "Discover tab on mobile", width: 940, height: 1600 },
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: ["Add Tinder-style discovery to an anonymous social app without breaking its core promise: likes stay secret unless they are mutual."],
+      },
+      {
+        heading: "Key decisions",
+        bullets: [
+          "Matching is decided only on the server; the client never receives who liked whom.",
+          "A unique constraint plus a transaction makes double-swipes and race conditions harmless.",
+          "Keyboard, touch and mouse swiping; reduced-motion support; visible focus rings and ARIA labels.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "reel-traffic-classifier",
+    title: "Reel vs Non-Reel Traffic Classifier",
+    tagline: "Real-time, on-device classification of short-video traffic from packet metadata only — no payload inspection.",
+    categories: ["AI/ML", "Software Engineering"],
+    stack: ["Python", "scikit-learn", "TensorFlow Lite", "Scapy", "Kotlin", "Android"],
+    context: "Samsung EnnovateX 2025 AI Challenge · team of 3",
+    period: "2025",
+    featured: false,
+    team: "team",
+    myContribution: ["Part of a three-person team covering capture, feature extraction, model training and the Android app."],
+    links: [
+      { label: "Source", href: "https://github.com/thedgarg31/VideoTrafficClassifier", kind: "github" },
+      { label: "Demo video", href: "https://youtu.be/-HEE8F5T1iI", kind: "demo" },
+    ],
+    sections: [
+      {
+        heading: "Approach",
+        bullets: [
+          "Flow-level features from packet metadata: sizes, inter-arrival times, throughput, burstiness, up/down ratio.",
+          "Random Forest baseline and a Keras model exported to TensorFlow Lite for on-device inference, with a rule-based fallback at low confidence.",
+          "Kotlin Android app with a foreground monitoring service and Room-backed history.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "storyscape",
+    title: "StoryScape — Interactive Reading Platform",
+    tagline: "A reading app for children aged 6–14 with illustrated stories, narration, streaks and a parent dashboard.",
+    categories: ["Web Development"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+    context: "Academic project",
+    period: "2025",
+    featured: false,
+    team: "solo",
+    myContribution: ["Product design and implementation; scaffolded with an AI app builder, then extended and deployed."],
+    links: [
+      { label: "Source", href: "https://github.com/thedgarg31/starry-tales-adventure", kind: "github" },
+      { label: "Live site", href: "https://starry-tales-adventure.vercel.app", kind: "demo" },
+    ],
+    sections: [
+      {
+        heading: "Features",
+        bullets: [
+          "25+ illustrated stories with audio narration and tap-to-define word help.",
+          "Reading streaks, stars, badges and a parent dashboard.",
+          "Modular structure planned for an AR/VR (Unity/WebXR) reading mode.",
+        ],
+      },
+    ],
+  },
+];
+
+export const featuredProjects = projects.filter((p) => p.featured);
+
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+/** Merged pull requests only. Each links to the real PR. */
+export const openSource: OpenSourceContribution[] = [
+  {
+    repo: "namel3ss-Ai/namel3ss",
+    repoUrl: "https://github.com/namel3ss-Ai/namel3ss",
+    title: "Deterministic empty states for lists and tables",
+    prUrl: "https://github.com/namel3ss-Ai/namel3ss/pull/24",
+    status: "merged",
+    summary: "Fixed issue #13 in an English-first, AI-native programming language.",
+  },
+  {
+    repo: "namel3ss-Ai/namel3ss",
+    repoUrl: "https://github.com/namel3ss-Ai/namel3ss",
+    title: "Badge UI component for the DSL",
+    prUrl: "https://github.com/namel3ss-Ai/namel3ss/pull/40",
+    status: "merged",
+    summary: "Parser, manifest and tests for a new status-badge component.",
+  },
+  {
+    repo: "SharonIV0x86/CinderPeak",
+    repoUrl: "https://github.com/SharonIV0x86/CinderPeak",
+    title: "CI pipeline and pre-commit hooks",
+    prUrl: "https://github.com/SharonIV0x86/CinderPeak/pull/35",
+    status: "merged",
+    summary: "Continuous integration for a C++ graph library.",
+  },
+  {
+    repo: "LifeAtlas/lpi-platform",
+    repoUrl: "https://github.com/LifeAtlas/lpi-platform",
+    title: "Agent orchestration pipeline with guaranteed fallback",
+    prUrl: "https://github.com/LifeAtlas/lpi-platform/pull/33",
+    status: "merged",
+    summary: "The seven-node LangGraph pipeline described in the LifeAtlas case study.",
+  },
+  {
+    repo: "OFA-Labs/one-for-all-web",
+    repoUrl: "https://github.com/OFA-Labs/one-for-all-web",
+    title: "Caps Lock agent extension and 3× voice orb",
+    prUrl: "https://github.com/OFA-Labs/one-for-all-web/pull/9",
+    status: "merged",
+    summary: "Push-to-talk style activation for the voice agent.",
+  },
+  {
+    repo: "PecanProject/sipnet",
+    repoUrl: "https://github.com/PecanProject/sipnet",
+    title: "Contribution guidelines",
+    prUrl: "https://github.com/PecanProject/sipnet/pull/60",
+    status: "merged",
+    summary: "CONTRIBUTING.md for an ecosystem model written in C.",
+  },
+  {
+    repo: "Ayushjhawar8/Flavor-ai",
+    repoUrl: "https://github.com/Ayushjhawar8/Flavor-ai",
+    title: "Graph-based ingredient similarity model",
+    prUrl: "https://github.com/Ayushjhawar8/Flavor-ai/pull/115",
+    status: "merged",
+    summary: "GSSoC 2025: similarity model exposed through an API and UI.",
+  },
+  {
+    repo: "Roshansuthar1105/Codify",
+    repoUrl: "https://github.com/Roshansuthar1105/Codify",
+    title: "Interactive code editor playground",
+    prUrl: "https://github.com/Roshansuthar1105/Codify/pull/17",
+    status: "merged",
+    summary: "GSSoC 2025: in-browser editor integration for a learning platform.",
+  },
+];

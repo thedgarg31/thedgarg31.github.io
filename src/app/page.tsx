@@ -1,69 +1,142 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Download } from "lucide-react";
+import { highlights, site, socials } from "@/content/site";
+import { experience } from "@/content/experience";
+import { featuredProjects, openSource } from "@/content/projects";
+import { research } from "@/content/research";
+import { ButtonLink, Container, Eyebrow, LinkPill, MetricGrid, Section } from "@/components/ui";
+import { ProjectCard } from "@/components/project-card";
+import { ExperienceItem } from "@/components/experience-item";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-border">
+        <div aria-hidden className="grid-backdrop absolute inset-0" />
+        <Container className="relative grid items-center gap-12 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.5fr_1fr]">
+          <div className="animate-fade-up">
+            <Eyebrow>{site.role}</Eyebrow>
+            <h1 className="mt-5 font-display text-5xl leading-[1.04] text-fg sm:text-7xl">{site.headline}</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted">{site.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/projects/" variant="primary">
+                View projects <ArrowRight aria-hidden className="size-4" />
+              </ButtonLink>
+              <ButtonLink href={site.resume} download>
+                <Download aria-hidden className="size-4" /> Download résumé
+              </ButtonLink>
+              <ButtonLink href="/contact/">Contact</ButtonLink>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {socials.map((s) => (
+                <LinkPill key={s.href} link={s} />
+              ))}
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-sm animate-fade-up [animation-delay:120ms]">
+            <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-bg-elevated">
+              <Image src={site.photo.src} alt={site.photo.alt} fill priority sizes="(min-width: 1024px) 384px, 90vw" className="object-cover" />
+            </div>
+            <p className="mt-3 flex items-center gap-2 font-mono text-xs text-fg-subtle">
+              <span aria-hidden className="size-2 rounded-full bg-success" /> {site.availability}
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* Proof */}
+      <Section eyebrow="In numbers" title="Measured, not claimed.">
+        <MetricGrid metrics={highlights} />
+      </Section>
+
+      {/* Featured projects */}
+      <Section
+        eyebrow="Selected work"
+        title="Projects with real engineering behind them."
+        lead="Two internships and three independent projects — each with tests, documentation and a clear account of what I built."
+        className="border-t border-border"
+      >
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredProjects.map((p, i) => (
+            <li key={p.slug}>
+              <ProjectCard project={p} priority={i < 3} />
+            </li>
+          ))}
+        </ul>
+        <Link href="/projects/" className="mt-8 inline-flex items-center gap-1 text-sm text-accent hover:underline">
+          All projects <ArrowRight aria-hidden className="size-3.5" />
+        </Link>
+      </Section>
+
+      {/* Research teaser */}
+      <section className="border-t border-border bg-bg-sunken py-16 sm:py-20">
+        <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
+          <div className="relative aspect-[4/5] max-h-[520px] overflow-hidden rounded-2xl border border-border">
+            <Image src={research.hero.src} alt={research.hero.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          </div>
+          <div>
+            <Eyebrow>Research · {research.period}</Eyebrow>
+            <h2 className="mt-3 font-display text-3xl leading-tight text-fg sm:text-4xl">{research.title}</h2>
+            <p className="mt-4 leading-relaxed text-fg-muted">{research.summary}</p>
+            <p className="mt-3 text-sm text-fg-subtle">{research.status}</p>
+            <div className="mt-6">
+              <ButtonLink href="/research/" variant="primary">
+                Read the research <ArrowRight aria-hidden className="size-4" />
+              </ButtonLink>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Experience */}
+      <Section eyebrow="Experience" title="Where I have shipped work." className="border-t border-border">
+        <ol>
+          {experience.map((e) => (
+            <ExperienceItem key={e.id} item={e} compact />
+          ))}
+        </ol>
+      </Section>
+
+      {/* Open source */}
+      <Section
+        eyebrow="Open source"
+        title={`${openSource.length} merged pull requests in other people's codebases.`}
+        lead="Reading unfamiliar code, matching its conventions and getting changes reviewed and merged."
+        className="border-t border-border"
+      >
+        <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
+          {openSource.map((c) => (
+            <li key={c.prUrl} className="bg-bg-elevated p-5">
+              <a href={c.prUrl} target="_blank" rel="noopener noreferrer" className="group block">
+                <p className="font-mono text-xs text-fg-subtle">{c.repo}</p>
+                <p className="mt-1 font-medium text-fg group-hover:text-accent">{c.title}</p>
+                <p className="mt-1 text-sm text-fg-muted">{c.summary}</p>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* CTA */}
+      <Section className="border-t border-border">
+        <div className="rounded-2xl border border-border bg-bg-elevated p-8 sm:p-12">
+          <h2 className="max-w-2xl font-display text-3xl leading-tight text-fg sm:text-4xl">
+            Hiring for software, AI/ML or research roles?
+          </h2>
+          <p className="mt-4 max-w-2xl text-fg-muted">{site.availability}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ButtonLink href={`mailto:${site.email}`} variant="primary">
+              Email me
+            </ButtonLink>
+            <ButtonLink href={site.resume} download>
+              <Download aria-hidden className="size-4" /> Résumé (PDF)
+            </ButtonLink>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </Section>
+    </>
   );
 }
