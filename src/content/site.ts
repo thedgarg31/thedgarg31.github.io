@@ -21,9 +21,9 @@ export const site = {
   availability: "Open to SDE, AI/ML engineering and research internships and graduate roles for 2027.",
   photo: {
     src: "/images/profile/daksh-garg-headshot.jpg",
-    alt: "Portrait of Daksh Garg",
-    width: 600,
-    height: 600,
+    alt: "Daksh Garg in a yellow jacket, seated on a green sofa",
+    width: 460,
+    height: 460,
   },
 } as const;
 

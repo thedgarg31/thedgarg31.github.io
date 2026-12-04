@@ -3,7 +3,7 @@
 ## Locations
 | Folder | Contents |
 | --- | --- |
-| `public/images/profile/` | Headshot (600×600) and workspace photo |
+| `public/images/profile/` | Profile photo (460×460, same image as GitHub and LinkedIn) and workspace photo |
 | `public/images/eiu/` | Robot, lab and research-report figures |
 | `public/images/projects/` | Project screenshots |
 | `public/images/og.jpg` | Social preview, 1200×630 |
