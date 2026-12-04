@@ -201,8 +201,8 @@ export const achievements: Achievement[] = [
 
 /** Spoken languages. */
 export const languages = [
-  { name: "English", level: "Professional working proficiency" },
-  { name: "Hindi", level: "Native" },
+  { name: "English", level: "Full professional proficiency" },
+  { name: "Hindi", level: "Native or bilingual" },
   { name: "Korean", level: "Elementary" },
   { name: "French", level: "Elementary" },
   { name: "Sanskrit", level: "Elementary" },
