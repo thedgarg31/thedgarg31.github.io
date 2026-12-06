@@ -88,14 +88,14 @@ export default function AboutPage() {
           <div className="space-y-4">
             <div className="relative aspect-[4/5] max-w-sm overflow-hidden border border-fg/30">
               <Image
-                src="/images/eiu/daksh-eiu-presenting.jpg"
-                alt="Daksh Garg presenting his literature review to the research panel at Eastern International University"
+                src="/images/eiu/daksh-mekong.jpg"
+                alt="Daksh Garg on a boat on the Mekong River, Vietnam"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"
               />
             </div>
-            <p className="text-xs text-fg-subtle">Presenting the literature review at Eastern International University, Vietnam, 2026.</p>
+            <p className="text-xs text-fg-subtle">Mekong Delta, Vietnam, 2026.</p>
           </div>
         </div>
       </Section>

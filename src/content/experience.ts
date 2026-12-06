@@ -51,7 +51,7 @@ export const experience: Experience[] = [
     stack: ["Python", "FastAPI", "LangGraph", "Supabase", "PostgreSQL", "pytest", "GitHub Actions"],
     metrics: [
       { value: "21 → 164", label: "pytest tests" },
-      { value: "12", label: "PRs merged after review" },
+      { value: "3", label: "PRs merged in LifeAtlas" },
       { value: "9.5 / 10", label: "review evaluation" },
       { value: "2nd / 32", label: "intern ranking" },
     ],
