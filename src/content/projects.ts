@@ -14,6 +14,7 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "LangGraph", "Supabase", "PostgreSQL", "pytest", "GitHub Actions"],
     context: "Internship · WINNIIO AB",
     period: "May – Jul 2026",
+    cover: { src: "/images/projects/lifeatlas-pipeline.png", alt: "Diagram of the seven pipeline nodes: fetch, classify, reason, validate, enrich, fallback and finalise, with failures routed to the fallback node", width: 1600, height: 900 },
     featured: true,
     contributionSummary: "Agent pipeline with fallback, integration tests and the HMAC security webhook (3 PRs).",
     team: "team",

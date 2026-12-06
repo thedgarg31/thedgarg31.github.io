@@ -21,10 +21,10 @@ export const site = {
   /** One-line positioning used in the footer and contact page. */
   tagline: "Software engineering, applied AI and robotics — built carefully, tested properly.",
   photo: {
-    src: "/images/eiu/daksh-eiu-arm.jpg",
-    alt: "Daksh Garg with the Kassow robotic arm in the EIU robotics lab",
-    width: 1600,
-    height: 1200,
+    src: "/images/eiu/daksh-eiu-presenting.jpg",
+    alt: "Daksh Garg presenting at Eastern International University",
+    width: 1000,
+    height: 1250,
   },
 } as const;
 
