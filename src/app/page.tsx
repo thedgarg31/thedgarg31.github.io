@@ -20,7 +20,7 @@ export default function Home() {
         <Container className="relative grid items-center gap-12 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.5fr_1fr]">
           <div className="animate-fade-up">
             <Eyebrow>{site.role}</Eyebrow>
-            <h1 className="mt-5 font-display text-5xl leading-[1.04] text-fg sm:text-7xl">{site.headline}</h1>
+            <h1 className="mt-6 font-display text-5xl leading-[1.02] tracking-tight text-fg sm:text-7xl lg:text-[5.25rem]">{site.headline}</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted">
               <Rich text={site.intro} />
             </p>
@@ -46,15 +46,15 @@ export default function Home() {
       </section>
 
       {/* Proof */}
-      <Section eyebrow="In numbers" title="Measured, not claimed.">
+      <Section eyebrow="01 · Numbers" title="A few numbers, with context.">
         <MetricGrid metrics={highlights} />
       </Section>
 
       {/* Featured projects */}
       <Section
-        eyebrow="Selected work"
-        title="Projects with real engineering behind them."
-        lead="Two internships and four featured projects — each with tests, documentation and a clear account of what I built."
+        eyebrow="02 · Work"
+        title="Selected projects."
+        lead="Each one has tests, documentation and a plain account of which parts I built."
         className="border-t border-border"
       >
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -90,7 +90,7 @@ export default function Home() {
       </section>
 
       {/* Experience */}
-      <Section eyebrow="Experience" title="Where I have shipped work." className="border-t border-border">
+      <Section eyebrow="03 · Experience" title="Experience." className="border-t border-border">
         <ol>
           {experience.map((e) => (
             <ExperienceItem key={e.id} item={e} compact />
@@ -100,7 +100,7 @@ export default function Home() {
 
       {/* Open source */}
       <Section
-        eyebrow="Open source"
+        eyebrow="04 · Open source"
         title={`${openSource.length} merged pull requests in other people's codebases.`}
         lead="Reading unfamiliar code, matching its conventions and getting changes reviewed and merged."
         className="border-t border-border"
@@ -121,8 +121,8 @@ export default function Home() {
 
       {/* Certifications */}
       <Section
-        eyebrow="Certifications"
-        title="Learning beyond the syllabus."
+        eyebrow="05 · Learning"
+        title="Courses and programmes."
         lead="Selected programmes and courses — Amazon, IIT, NPTEL and KOSME."
         className="border-t border-border"
       >
@@ -149,9 +149,9 @@ export default function Home() {
 
       {/* CTA */}
       <Section className="border-t border-border">
-        <div className="rounded-2xl border border-border bg-bg-elevated p-8 sm:p-12">
+        <div className="border-t-2 border-fg pt-10">
           <h2 className="max-w-2xl font-display text-3xl leading-tight text-fg sm:text-4xl">
-            Building something where correctness and performance matter?
+            If you are working on something like this, I would like to hear about it.
           </h2>
           <p className="mt-4 max-w-2xl text-fg-muted">
             I&apos;d be glad to talk about software engineering, applied AI or robotics work. My résumé has the short version.

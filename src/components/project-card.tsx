@@ -7,9 +7,9 @@ import { TechList } from "./ui";
 export function ProjectCard({ project, priority = false }: { project: Project; priority?: boolean }) {
   const href = project.slug === "vision-guided-grasping" ? "/research/" : `/projects/${project.slug}/`;
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-bg-elevated transition-colors hover:border-border-strong">
+    <article className="group relative flex h-full flex-col border-t-2 border-fg pt-4">
       {project.cover && (
-        <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-bg-sunken">
+        <div className="relative aspect-[16/9] overflow-hidden border border-border bg-bg-sunken">
           <Image
             src={project.cover.src}
             alt={project.cover.alt}
@@ -20,9 +20,9 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
           />
         </div>
       )}
-      <div className="flex flex-1 flex-col p-5">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-fg-subtle">{project.context}</p>
-        <h3 className="mt-2 text-lg font-semibold leading-snug text-fg">
+      <div className="flex flex-1 flex-col pt-4">
+        <p className="font-mono text-[11px] text-fg-subtle">{project.context}</p>
+        <h3 className="mt-2 font-display text-2xl leading-tight text-fg">
           <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none">
             {project.title}
           </Link>

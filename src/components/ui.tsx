@@ -31,7 +31,7 @@ export function Rich({ text }: { text: string }) {
 
 /** Small mono label above headings. */
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{children}</p>;
+  return <p className="flex items-center gap-3 font-mono text-xs tracking-wide text-fg-subtle"><span aria-hidden className="h-px w-8 bg-accent" />{children}</p>;
 }
 
 /** Standard section with eyebrow, title and optional lead paragraph. */
@@ -56,7 +56,7 @@ export function Section({
         {(eyebrow || title) && (
           <header className="mb-10 max-w-3xl">
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            {title && <h2 className="mt-3 font-display text-3xl leading-tight text-fg sm:text-4xl">{title}</h2>}
+            {title && <h2 className="mt-4 font-display text-4xl leading-[1.05] text-fg sm:text-5xl">{title}</h2>}
             {lead && <p className="mt-4 text-base leading-relaxed text-fg-muted sm:text-lg">{lead}</p>}
           </header>
         )}
@@ -103,12 +103,12 @@ export function TechList({ items, label = "Technologies" }: { items: readonly st
 export function MetricGrid({ metrics, columns = 4 }: { metrics: readonly Metric[]; columns?: 2 | 3 | 4 }) {
   const cols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" }[columns];
   return (
-    <dl className={`grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border ${cols}`}>
+    <dl className={`grid grid-cols-2 gap-y-8 border-y border-fg/30 py-8 ${cols}`}>
       {metrics.map((m) => (
-        <div key={m.label} className="bg-bg-elevated p-5">
+        <div key={m.label} className="border-l border-border-strong px-5 first:border-l-0 first:pl-0 sm:[&:nth-child(2n+1)]:border-l-0 lg:[&:nth-child(2n+1)]:border-l lg:first:border-l-0">
           <dt className="sr-only">{m.label}</dt>
           <dd>
-            <span className="block font-display text-3xl tabular-nums text-fg">{m.value}</span>
+            <span className="block font-display text-5xl tabular-nums text-fg">{m.value}</span>
             <span className="mt-1 block text-sm text-fg-muted">{m.label}</span>
             {m.note && <span className="mt-1 block text-xs text-fg-subtle">{m.note}</span>}
           </dd>
@@ -175,8 +175,8 @@ export function ButtonLink({ href, children, variant = "secondary", download, ex
     "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors";
   const styles =
     variant === "primary"
-      ? "bg-accent text-accent-fg hover:opacity-90"
-      : "border border-border-strong text-fg hover:bg-bg-elevated";
+      ? "bg-fg text-bg hover:bg-accent hover:text-accent-fg"
+      : "border border-fg/40 text-fg hover:border-fg hover:bg-bg-sunken";
   if (download || external || /^(https?:|mailto:)/.test(href)) {
     return (
       <a

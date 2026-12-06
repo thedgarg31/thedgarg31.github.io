@@ -48,11 +48,11 @@ export function ArmHero() {
   const mode = useSyncExternalStore(subscribe, clientMode, serverMode);
 
   return (
-    <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-bg-elevated">
+    <div className="relative aspect-square w-full overflow-hidden border border-fg/30 bg-bg-elevated">
       {(mode === "loading" || mode === "static") && <Fallback />}
       {(mode === "live" || mode === "still") && <ArmScene reducedMotion={mode === "still"} />}
       <p className="absolute bottom-3 left-4 right-4 font-mono text-[11px] leading-snug text-fg-subtle">
-        Schematic: perceive a 3D point, solve the arm pose. Not the real Kassow arm.
+        Fig. 1. Perceive a 3D point, solve the arm pose. A schematic, not the real Kassow arm.
       </p>
     </div>
   );

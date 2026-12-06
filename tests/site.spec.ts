@@ -82,10 +82,10 @@ test("project filter narrows the list", async ({ page }) => {
 
 test("theme toggle switches and persists", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /switch to light theme/i }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: /switch to dark theme/i }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
 test("research lightbox opens, navigates and closes with Escape", async ({ page }) => {

@@ -13,7 +13,7 @@ const subscribeTheme = (cb: () => void) => {
   return () => themeListeners.delete(cb);
 };
 // The inline script in <head> applies the saved theme before paint; this reads it back.
-const getTheme = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const getTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 const getServerTheme = (): Theme | null => null;
 
 function ThemeToggle() {
