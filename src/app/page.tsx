@@ -9,6 +9,7 @@ import { certifications } from "@/content/profile";
 import { ButtonLink, Container, Eyebrow, LinkPill, MetricGrid, Rich, Section } from "@/components/ui";
 import { ProjectCard } from "@/components/project-card";
 import { ExperienceItem } from "@/components/experience-item";
+import { ArmHero } from "@/components/arm-hero";
 
 export default function Home() {
   return (
@@ -38,10 +39,8 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-sm animate-fade-up [animation-delay:120ms]">
-            <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-bg-elevated">
-              <Image src={site.photo.src} alt={site.photo.alt} fill priority sizes="(min-width: 1024px) 384px, 90vw" className="object-cover" />
-            </div>
+          <div className="relative mx-auto w-full max-w-md animate-fade-up [animation-delay:120ms]">
+            <ArmHero />
           </div>
         </Container>
       </section>
@@ -55,7 +54,7 @@ export default function Home() {
       <Section
         eyebrow="Selected work"
         title="Projects with real engineering behind them."
-        lead="Two internships and four independent projects — each with tests, documentation and a clear account of what I built."
+        lead="Two internships and four featured projects — each with tests, documentation and a clear account of what I built."
         className="border-t border-border"
       >
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -28,6 +28,11 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
           </Link>
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-fg-muted">{project.tagline}</p>
+        {project.team !== "solo" && project.contributionSummary && (
+          <p className="mt-3 border-l-2 border-border-strong pl-3 text-xs leading-relaxed text-fg-muted">
+            <span className="font-medium text-fg">Team project. My part:</span> {project.contributionSummary}
+          </p>
+        )}
         <div className="mt-4">
           <TechList items={project.stack.slice(0, 5)} />
         </div>

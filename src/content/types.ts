@@ -60,6 +60,8 @@ export interface Project {
   myContribution: string[];
   metrics?: Metric[];
   links: ExternalLink[];
+  /** One line shown on team-project cards: what I personally did. */
+  contributionSummary?: string;
   cover?: ImageAsset;
   gallery?: ImageAsset[];
   /** Ordered case-study sections: problem, architecture, implementation, testing, results, learnings. */

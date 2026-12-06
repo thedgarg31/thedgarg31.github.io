@@ -21,10 +21,10 @@ export const site = {
   /** One-line positioning used in the footer and contact page. */
   tagline: "Software engineering, applied AI and robotics — built carefully, tested properly.",
   photo: {
-    src: "/images/profile/daksh-garg-headshot.jpg",
-    alt: "Daksh Garg in a yellow jacket, seated on a green sofa",
-    width: 460,
-    height: 460,
+    src: "/images/eiu/daksh-eiu-arm.jpg",
+    alt: "Daksh Garg with the Kassow robotic arm in the EIU robotics lab",
+    width: 1600,
+    height: 1200,
   },
 } as const;
 
@@ -49,6 +49,6 @@ export const nav = [
 export const highlights = [
   { value: "21 → 164", label: "pytest tests", note: "Suite I grew at WINNIIO; 63/63 integration tests passing" },
   { value: "2nd / 32", label: "intern ranking", note: "WINNIIO AB cohort, 9.5/10 review score" },
-  { value: "7-DOF", label: "real robot arm", note: "Kassow KR0810 with RealSense D435 at EIU, Vietnam" },
-  { value: "2.59 cm", label: "mean reach error", note: "SAC policy, 99 randomised goals in MuJoCo simulation" },
+  { value: "7-DOF", label: "real robot arm (hardware work)", note: "Kassow KR0810 with RealSense D435 at EIU, Vietnam" },
+  { value: "2.59 cm", label: "mean reach error (simulation)", note: "SAC policy, 99 randomised goals in MuJoCo simulation" },
 ] as const;

@@ -88,8 +88,8 @@ export default function AboutPage() {
           <div className="space-y-4">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border">
               <Image
-                src="/images/eiu/daksh-eiu-lab.jpg"
-                alt="Daksh Garg in the EIU robotics lab"
+                src="/images/eiu/daksh-eiu-arm.jpg"
+                alt="Daksh Garg holding the teach pendant beside the Kassow robotic arm in the EIU robotics lab"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"

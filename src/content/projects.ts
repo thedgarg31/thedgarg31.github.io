@@ -15,6 +15,7 @@ export const projects: Project[] = [
     context: "Internship · WINNIIO AB",
     period: "May – Jul 2026",
     featured: true,
+    contributionSummary: "Agent pipeline with fallback, integration tests and the HMAC security webhook (3 PRs).",
     team: "team",
     myContribution: [
       "Designed and built the agent orchestration pipeline and its guaranteed fallback path (PR #33).",
@@ -98,6 +99,7 @@ export const projects: Project[] = [
     context: "Research internship · EIU, Vietnam",
     period: "May – Jul 2026",
     featured: true,
+    contributionSummary: "Perception and 3D localisation, ROS2 integration and the SAC experiments.",
     team: "team",
     myContribution: [
       "YOLO11s + RealSense perception pipeline and 2D → 3D localisation with depth smoothing.",
@@ -134,6 +136,7 @@ export const projects: Project[] = [
     context: "Team hackathon · Gradium × TensorTonic Voice Challenge",
     period: "2026",
     featured: true,
+    contributionSummary: "Voice pipeline design and the Caps Lock extension (PR #9, merged).",
     team: "team",
     myContribution: [
       "Designed the voice pipeline: Pipecat transport, Gradium speech and Deepgram Nova-3 for Hindi-English transcription, with LangGraph as the single orchestrator.",
@@ -240,11 +243,12 @@ export const projects: Project[] = [
     context: "Team academic project",
     period: "2026",
     featured: true,
+    contributionSummary: "Fuzzy inference engine, React frontend, Express API, MongoDB and PDF cards.",
     team: "team",
     myContribution: ["Mamdani fuzzy inference engine, React frontend, Express API, MongoDB persistence and printable PDF cards."],
     links: [
       { label: "Source", href: "https://github.com/thedgarg31/paperdoc", kind: "github" },
-      { label: "Live demo", href: "https://paperdoc-mh.onrender.com", kind: "demo" },
+      { label: "Interface preview (backend offline)", href: "https://paperdoc-mh.onrender.com", kind: "demo" },
     ],
     cover: { src: "/images/projects/paperdoc-dashboard.jpg", alt: "PaperDoc dashboard with the research workflow: validate dataset, train teacher, run NSGA-II, export card", width: 1440, height: 720 },
     sections: [
@@ -326,6 +330,11 @@ export const projects: Project[] = [
       { value: "0", label: "hot-path allocations", note: "all memory reserved up front" },
     ],
     links: [{ label: "Source", href: "https://github.com/thedgarg31/orderbook-engine", kind: "github" }],
+    cover: { src: "/images/projects/orderbook-architecture.png", alt: "Architecture diagram of the order book: order messages enter a single-threaded OrderBook containing an id map, an object pool and bid and ask price ladders, each price level an intrusive FIFO queue, with events sent to an EventListener", width: 1600, height: 900 },
+    gallery: [
+      { src: "/images/projects/orderbook-architecture.png", alt: "Order book architecture diagram", width: 1600, height: 900, caption: "Architecture: flat price ladders, intrusive FIFO queues, id map and object pool" },
+      { src: "/images/projects/orderbook-latency.png", alt: "Bar chart of p50, p99 and p99.9 latency for limit, market, cancel and modify operations", width: 1600, height: 900, caption: "Per-operation latency on a shared GitHub Actions runner (AMD EPYC 7763); read as orders of magnitude" },
+    ],
     sections: [
       {
         heading: "Problem",
@@ -345,7 +354,7 @@ export const projects: Project[] = [
       {
         heading: "Testing",
         body: [
-          "GoogleTest covers matching edge cases and every reject path, and each test re-validates every link and cached total in the book. A randomised differential test runs 100,000 operations through both the engine and a simple std::map reference book and requires identical trades and depth. CI also runs the suite under AddressSanitizer and UndefinedBehaviorSanitizer.",
+          "GoogleTest covers matching edge cases and every reject path, and each test re-validates every link and cached total in the book. A randomised differential test runs 20,000 operations per seed across 5 seeds (100,000 in total) through both the engine and a simple std::map reference book and requires identical trades and depth. CI also runs the suite under AddressSanitizer and UndefinedBehaviorSanitizer.",
         ],
       },
       {
@@ -372,6 +381,7 @@ export const projects: Project[] = [
     context: "Samsung EnnovateX 2025 AI Challenge · team of 3",
     period: "2025",
     featured: false,
+    contributionSummary: "One of three: capture, feature extraction, model training and the Android app.",
     team: "team",
     myContribution: ["Part of a three-person team covering capture, feature extraction, model training and the Android app."],
     links: [
