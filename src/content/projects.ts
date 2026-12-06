@@ -26,7 +26,7 @@ export const projects: Project[] = [
     metrics: [
       { value: "21 → 164", label: "pytest tests", note: "suite size before and after my work" },
       { value: "63 / 63", label: "integration tests passing" },
-      { value: "12", label: "PRs merged after code review" },
+      { value: "3", label: "PRs merged after code review" },
       { value: "2nd / 32", label: "intern ranking (9.5/10 review)" },
     ],
     links: [
