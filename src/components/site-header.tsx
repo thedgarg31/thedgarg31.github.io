@@ -79,8 +79,8 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`rounded-md px-3 py-2 text-sm transition-colors hover:text-fg ${
-                    isActive(item.href) ? "text-fg" : "text-fg-muted"
+                  className={`border-b-2 px-3 py-2 text-sm transition-colors hover:text-fg ${
+                    isActive(item.href) ? "border-accent text-fg" : "border-transparent text-fg-muted"
                   }`}
                 >
                   {item.label}

@@ -9,7 +9,6 @@ import { certifications } from "@/content/profile";
 import { ButtonLink, Container, Eyebrow, LinkPill, MetricGrid, Rich, Section } from "@/components/ui";
 import { ProjectCard } from "@/components/project-card";
 import { ExperienceItem } from "@/components/experience-item";
-import { ArmHero } from "@/components/arm-hero";
 
 export default function Home() {
   return (
@@ -17,7 +16,7 @@ export default function Home() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border">
         <div aria-hidden className="grid-backdrop absolute inset-0" />
-        <Container className="relative grid items-center gap-12 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.5fr_1fr]">
+        <Container className="relative grid items-center gap-12 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.4fr_1fr]">
           <div className="animate-fade-up">
             <Eyebrow>{site.role}</Eyebrow>
             <h1 className="mt-6 font-display text-5xl leading-[1.02] tracking-tight text-fg sm:text-7xl lg:text-[5.25rem]">{site.headline}</h1>
@@ -39,9 +38,22 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-md animate-fade-up [animation-delay:120ms]">
-            <ArmHero />
-          </div>
+          <figure className="relative mx-auto w-full max-w-sm animate-fade-up [animation-delay:120ms] lg:max-w-none">
+            <div aria-hidden className="absolute -bottom-3 -right-3 size-full border border-accent" />
+            <div className="relative aspect-[4/5] overflow-hidden border border-fg/30 bg-bg-sunken">
+              <Image
+                src="/images/profile/daksh-hero.jpg"
+                alt="Daksh Garg in the robotics lab at Eastern International University, Vietnam"
+                fill
+                priority
+                sizes="(min-width: 1024px) 30vw, 80vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-5 font-mono text-[11px] text-fg-subtle">
+              Eastern International University, Vietnam, 2026
+            </figcaption>
+          </figure>
         </Container>
       </section>
 
