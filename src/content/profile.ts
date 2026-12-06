@@ -15,7 +15,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "TypeScript / JavaScript", note: "Next.js and React frontends" },
       { name: "SQL", note: "PostgreSQL, SQLite, schema design" },
       { name: "Java" },
-      { name: "Rust", note: "Open-source exploration" },
     ],
   },
   {
@@ -24,7 +23,6 @@ export const skillGroups: SkillGroup[] = [
     description: "Applied ML with an emphasis on evaluation and failure handling, plus LLM agents.",
     items: [
       { name: "LLM agents & LangGraph", note: "7-node orchestration pipeline at WINNIIO" },
-      { name: "LangChain" },
       { name: "Classical ML (scikit-learn)", note: "EssayLens, traffic classifier" },
       { name: "Deep learning (PyTorch, TensorFlow)", note: "GPT-2 perplexity features, TFLite export" },
       { name: "Computer vision (OpenCV, YOLO)", note: "YOLO11s object detection at EIU" },
@@ -54,7 +52,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "REST API design" },
       { name: "Webhooks & HMAC verification", note: "ZeroClaw integration" },
       { name: "Node.js / Express", note: "PaperDoc API, earlier full-stack apps" },
-      { name: "Flask / Django" },
     ],
   },
   {
@@ -65,7 +62,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "React", note: "Most projects on this site" },
       { name: "Next.js", note: "ONE FOR ALL, Coy Discover, this website" },
       { name: "Tailwind CSS" },
-      { name: "React Native" },
     ],
   },
   {
