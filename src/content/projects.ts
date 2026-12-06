@@ -248,7 +248,7 @@ export const projects: Project[] = [
     myContribution: ["Mamdani fuzzy inference engine, React frontend, Express API, MongoDB persistence and printable PDF cards."],
     links: [
       { label: "Source", href: "https://github.com/thedgarg31/paperdoc", kind: "github" },
-      { label: "Interface preview (backend offline)", href: "https://paperdoc-mh.onrender.com", kind: "demo" },
+      { label: "Demo (free hosting; backend may be asleep)", href: "https://paperdoc-mh.onrender.com", kind: "demo" },
     ],
     cover: { src: "/images/projects/paperdoc-dashboard.jpg", alt: "PaperDoc dashboard with the research workflow: validate dataset, train teacher, run NSGA-II, export card", width: 1440, height: 720 },
     sections: [
