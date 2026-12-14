@@ -314,11 +314,74 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "lob-rl-market-maker",
+    title: "RL Market Maker on a C++ Order Book",
+    tagline: "A Soft Actor-Critic market maker trained against my own C++20 matching engine and compared with Avellaneda–Stoikov on 50 held-out sessions.",
+    categories: ["AI/ML", "Research", "Software Engineering"],
+    stack: ["C++20", "pybind11", "Python", "PyTorch", "Stable-Baselines3", "Gymnasium", "scikit-learn", "GitHub Actions"],
+    context: "Independent research project",
+    period: "2026",
+    featured: true,
+    team: "solo",
+    myContribution: ["Built the market simulator, Python bindings, RL environment, baselines, supervised models, experiments and CI on my own, on top of my orderbook-engine."],
+    metrics: [
+      { value: "617", label: "mean PnL / session (SAC)", note: "vs 520 for Avellaneda–Stoikov, ticks, 50 held-out sessions" },
+      { value: "3.52", label: "SAC Sharpe per session", note: "Avellaneda–Stoikov: 4.13, still better risk-adjusted" },
+      { value: "44.1%", label: "3-class direction accuracy", note: "vs 36.6% majority baseline, split by session" },
+      { value: "4.9M", label: "engine events / s via Python", note: "GitHub Actions runner" },
+    ],
+    links: [{ label: "Source", href: "https://github.com/thedgarg31/lob-rl-market-maker", kind: "github" }],
+    cover: { src: "/images/projects/lobrl-architecture.png", alt: "Architecture diagram: the C++ orderbook-engine feeds a MarketSim with a hidden fair value, noise and informed traders and agent quotes; a pybind11 module exposes it to a Python Gymnasium environment, supervised models, SAC and baseline policies, and an evaluation on 50 held-out sessions", width: 1600, height: 900 },
+    gallery: [
+      { src: "/images/projects/lobrl-pnl-distribution.png", alt: "Box plots of session PnL on 50 held-out sessions for fixed spread, linear inventory skew, Avellaneda-Stoikov and SAC; fixed spread is widest and the only one with losing sessions", width: 910, height: 494, caption: "Session PnL on 50 held-out sessions" },
+      { src: "/images/projects/lobrl-example-session.png", alt: "Mark-to-market PnL and inventory over one held-out session for the four policies; SAC ends highest and keeps inventory near zero", width: 910, height: 650, caption: "One held-out session: PnL and inventory" },
+      { src: "/images/projects/lobrl-training-curve.png", alt: "SAC training curve: episode PnL rises from about 100 to about 600 ticks over 150,000 timesteps", width: 910, height: 416, caption: "SAC training curve" },
+      { src: "/images/projects/lobrl-supervised-confusion.png", alt: "Confusion matrices for majority class, logistic regression and MLP predicting down, flat or up", width: 1170, height: 390, caption: "Supervised mid-direction prediction: confusion matrices" },
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "A market maker earns the spread but faces two risks: holding inventory while the price moves, and adverse selection, i.e. being filled by traders who know more. I wanted to see whether a reinforcement-learning agent could manage both better than the textbook strategies, on an order book I wrote myself.",
+        ],
+      },
+      {
+        heading: "Design",
+        bullets: [
+          "A C++ simulator on top of orderbook-engine: a hidden fair value, noise limit orders and cancels, and informed market orders that create adverse selection.",
+          "The agent posts post-only quotes that keep their queue position, and fills arrive through the engine's trade callbacks. Exposed to Python with pybind11, where one call runs 20 engine events.",
+          "Gymnasium environment: half-spread and skew actions; reward = change in PnL minus an inventory penalty.",
+          "Baselines (fixed spread, inventory skew, Avellaneda–Stoikov) grid-searched on separate tuning sessions; SAC trained for 150k steps.",
+        ],
+      },
+      {
+        heading: "Results",
+        body: [
+          "On 50 held-out sessions SAC had the highest mean PnL (617 vs 520 ticks for Avellaneda–Stoikov), the best 5th-percentile session and the smallest inventory. Avellaneda–Stoikov kept lower variance and a better Sharpe (4.13 vs 3.52), so RL did not win on every metric. The fixed spread was the only strategy with losing sessions.",
+          "A supervised model predicting the move 10 steps ahead reached 44.1% accuracy against 36.6% for the majority class. Order flow carries the signal, and an MLP added nothing over logistic regression.",
+        ],
+      },
+      {
+        heading: "Testing",
+        body: [
+          "C++ tests under AddressSanitizer and UndefinedBehaviorSanitizer check determinism, cash and inventory accounting, post-only quotes and the engine's invariants. Python tests check the environment's accounting and that every feature uses only past data.",
+        ],
+      },
+      {
+        heading: "Limitations and next steps",
+        bullets: [
+          "Synthetic market, one RL seed, no fees or latency.",
+          "Next: 5 seeds with confidence intervals, feed the supervised signal into the agent, replay real order-book data.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "orderbook-engine",
     title: "Low-Latency Order Book & Matching Engine",
     tagline: "A C++20 limit order book with price-time priority, O(1) cancel and no heap allocation on the hot path — about 16 million mixed operations per second.",
     categories: ["Software Engineering", "Backend"],
-    stack: ["C++20", "CMake", "GoogleTest", "Google Benchmark", "AddressSanitizer", "GitHub Actions"],
+    stack: ["C++20", "CMake", "GoogleTest", "Google Benchmark", "std::atomic", "ThreadSanitizer", "GitHub Actions"],
     context: "Independent systems project",
     period: "2026",
     featured: true,
@@ -335,6 +398,7 @@ export const projects: Project[] = [
     gallery: [
       { src: "/images/projects/orderbook-architecture.png", alt: "Order book architecture diagram", width: 1600, height: 900, caption: "Architecture: flat price ladders, intrusive FIFO queues, id map and object pool" },
       { src: "/images/projects/orderbook-latency.png", alt: "Bar chart of p50, p99 and p99.9 latency for limit, market, cancel and modify operations", width: 1600, height: 900, caption: "Per-operation latency on a shared GitHub Actions runner (AMD EPYC 7763); read as orders of magnitude" },
+      { src: "/images/projects/orderbook-hardware-effects.png", alt: "Two bar charts: two threads incrementing counters on the same cache line take 27.5 ns per increment versus 2.4 ns on separate lines; a forced branch over random data takes 399 ms versus 50 ms on sorted data", width: 1600, height: 900, caption: "Measured on CI: false sharing (11.4x) and branch misprediction (7.9x)" },
     ],
     sections: [
       {
@@ -365,9 +429,16 @@ export const projects: Project[] = [
         ],
       },
       {
+        heading: "Lock-free SPSC queue and hardware effects",
+        body: [
+          "A single-producer/single-consumer ring buffer hands orders from a feed thread to the matching thread: acquire/release atomics, head and tail on separate cache lines, cached indices, and support for move-only types. Its tests run under ThreadSanitizer in CI.",
+          "A benchmark measures the hardware effects behind low-latency design. Two threads writing their own counters on one cache line were 11.4x slower than on separate lines, and a forced branch over random data was 7.9x slower than over sorted data. Padding the queue indices made no consistent difference, and the README explains why.",
+        ],
+      },
+      {
         heading: "Next steps",
         bullets: [
-          "Lock-free single-producer/single-consumer queue between a gateway thread and the matching thread, each pinned to its own core.",
+          "Pin the feed and matching threads to isolated cores and give the feed thread real parsing work.",
           "Bitmap of non-empty price levels to make the best-price search O(1) amortised in sparse books.",
         ],
       },
