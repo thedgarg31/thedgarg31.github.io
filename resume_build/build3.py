@@ -55,14 +55,15 @@ s+=[row('<b>Low-Latency Order Book &amp; Matching Engine</b> | <i>C++20, CMake, 
  B('<b>What/why:</b> a <b>Soft Actor-Critic</b> market maker trained against my own matching engine (exposed via pybind11) in a simulated market with informed traders (adverse selection); baselines incl. <b>Avellaneda\u2013Stoikov</b> tuned on separate sessions'),
  B('<b>Result:</b> on <b>50 held-out sessions</b> SAC earned the highest mean PnL (<b>617 vs 520</b> ticks for Avellaneda\u2013Stoikov) with the smallest inventory, while Avellaneda\u2013Stoikov kept the better Sharpe (4.13 vs 3.52); an order-flow model predicts 10-step moves at <b>44.1% vs 36.6%</b> (majority class)'),
  row('<b>EssayLens \u2013 Interpretable AI-Writing Detection</b> | <i>Python, scikit-learn, FastAPI, React</i> (solo)',L('https://github.com/thedgarg31/essaylens-ai-detector','GitHub')),
- B('<b>What/why:</b> detects AI-written admissions essays with a model a person can audit, not an opaque score; <b>9 measurable features</b> + logistic regression'),
- B('<b>Result:</b> <b>84.0% test accuracy</b> (N=300) and <b>86.2% \u00b1 3.5% leave-one-prompt-out</b> accuracy (leakage-free splits); <b>357 tests</b>; limitations documented'),
- row('<b>ONE FOR ALL \u2013 Voice Agent (OFA Labs)</b> | <i>Next.js, LangGraph, Pipecat, Gradium, Deepgram</i> (team)',L('https://github.com/thedgarg31/one-for-all-web','GitHub')),
- B('<b>What/why:</b> voice assistant (Gradium x TensorTonic Voice Challenge) that plans and runs spoken tasks in the user\u2019s own Chrome, <b>pausing for approval before any consequential action</b>'),
- B('<b>My part:</b> voice pipeline (Pipecat, Gradium, Deepgram Nova-3 for Hindi-English) with LangGraph as orchestrator; <b>17 routes, 29 API contracts, 94-test Playwright suite</b>; Caps Lock extension (%s)'%L('https://github.com/OFA-Labs/one-for-all-web/pull/9','PR #9'))]
+ B('<b>What/why:</b> AI-written essay detector a person can audit: <b>9 measurable features</b> + logistic regression'),
+ B('<b>Result:</b> <b>84.0% test accuracy</b> (N=300) and <b>86.2% \u00b1 3.5% leave-one-prompt-out</b> accuracy (leakage-free); <b>357 tests</b>'),
+ row('<b>ONE FOR ALL \u2013 Voice Agent + E-BRAIN Memory</b> | <i>Next.js, LangGraph, Pipecat, FastAPI, MCP</i> (team)',L('https://github.com/thedgarg31/one-for-all-web','GitHub')),
+ B('<b>What/why:</b> voice assistant (Gradium x TensorTonic Voice Challenge) that runs spoken tasks in the user\u2019s Chrome, <b>pausing for approval before consequential actions</b>; its memory, <b>E-BRAIN</b>, keeps the quote behind every fact, never silently overwriting'),
+ B('<b>E-BRAIN:</b> deterministic rule engine (8 decision types), FastAPI on Supabase with <b>row-level security</b>, MCP tools shared by Claude Code and Codex; <b>84/84 live acceptance checks</b>'),
+ B('<b>Co-built</b> (with Jai Vardhan): voice pipeline (Pipecat, Gradium, Deepgram Nova-3), LangGraph agent, frontend; <b>17 routes, 29 API contracts, 94-test Playwright suite</b>; Caps Lock extension (%s)'%L('https://github.com/OFA-Labs/one-for-all-web/pull/9','PR #9'))]
 s+=S('Technical Skills')
 for k,v in [('Languages','Python, C++, Java, JavaScript/TypeScript, SQL, R | <b>Databases</b>: PostgreSQL, Supabase, MongoDB'),
- ('AI/ML','Machine Learning, PyTorch, scikit-learn, Reinforcement Learning (SAC, Stable-Baselines3, Gymnasium), LLM Agents, LangGraph, NLP'),
+ ('AI/ML','Machine Learning, PyTorch, scikit-learn, RL (SAC, Stable-Baselines3, Gymnasium), LLM Agents, LangGraph, MCP, NLP'),
  ('Backend','FastAPI, Node.js, Express.js, REST APIs, Webhooks (HMAC) | <b>Frontend</b>: React, Next.js'),
  ('Robotics','ROS2 Humble, MuJoCo, Intel RealSense D435, OpenCV, YOLO, Hand–eye calibration'),
  ('Cloud and Tools','Docker, Linux, Git, GitHub Actions (CI/CD), CMake, pybind11, GoogleTest, Sanitizers (ASan/TSan), pytest, Playwright')]:

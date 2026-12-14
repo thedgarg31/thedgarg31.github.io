@@ -130,26 +130,30 @@ export const projects: Project[] = [
   },
   {
     slug: "one-for-all-voice-agent",
-    title: "ONE FOR ALL — Voice Agent",
-    tagline: "A voice-first assistant that plans a spoken task and runs it in the user's own browser, pausing for approval before anything consequential.",
+    title: "ONE FOR ALL — Voice Agent with E-BRAIN Memory",
+    tagline: "A voice-first assistant that plans a spoken task and runs it in the user's own browser, with E-BRAIN as its evidence-backed, conflict-aware memory.",
     categories: ["AI/ML", "Web Development", "Software Engineering"],
-    stack: ["Next.js 16", "React 19", "TypeScript", "LangGraph", "Pipecat", "Deepgram", "Playwright"],
+    stack: ["Next.js 16", "React 19", "TypeScript", "LangGraph", "Pipecat", "Deepgram", "FastAPI", "Supabase (PostgreSQL)", "MCP", "Playwright"],
     context: "Team hackathon · Gradium × TensorTonic Voice Challenge",
     period: "2026",
     featured: true,
-    contributionSummary: "Voice pipeline design and the Caps Lock extension (PR #9, merged).",
+    contributionSummary: "Co-built the product with Jai Vardhan: voice pipeline, agent, frontend and the E-BRAIN memory layer; Caps Lock extension (PR #9, merged).",
     team: "team",
     myContribution: [
       "Designed the voice pipeline: Pipecat transport, Gradium speech and Deepgram Nova-3 for Hindi-English transcription, with LangGraph as the single orchestrator.",
       "Built the Caps Lock agent extension and the 3× faster voice orb (PR #9, merged).",
+      "Co-built E-BRAIN, the memory layer: a deterministic rule engine, a FastAPI service on Supabase PostgreSQL and an MCP bridge for Claude Code and Codex. We often pushed from Jai's account, so the commit history shows his name for shared work.",
     ],
     metrics: [
       { value: "17", label: "frontend routes" },
       { value: "29", label: "documented backend API contracts" },
       { value: "94", label: "Playwright tests incl. accessibility" },
+      { value: "84/84", label: "E-BRAIN live acceptance checks" },
     ],
     links: [
       { label: "Frontend (fork)", href: "https://github.com/thedgarg31/one-for-all-web", kind: "github" },
+      { label: "Backend + notebook (fork)", href: "https://github.com/thedgarg31/one-for-all-api", kind: "github" },
+      { label: "E-BRAIN memory (fork)", href: "https://github.com/thedgarg31/ebrain-SNH-AI-03-Hackhathon-2026-", kind: "github" },
       { label: "PR #9", href: "https://github.com/OFA-Labs/one-for-all-web/pull/9", kind: "pr" },
     ],
     cover: { src: "/images/projects/ofa-home-orb.jpg", alt: "ONE FOR ALL home screen with the voice orb and a prompt asking what it can take off your hands", width: 1440, height: 810 },
@@ -180,6 +184,26 @@ export const projects: Project[] = [
       {
         heading: "Testing",
         body: ["A 94-test Playwright suite covers user journeys, responsive layouts and accessibility checks; architecture rules are enforced with dependency-cruiser in CI."],
+      },
+      {
+        heading: "One project, three repositories",
+        bullets: [
+          "one-for-all-web — the face: Next.js voice workspace, Reader mode, Caps Lock dictation, approvals and history.",
+          "one-for-all-api — the voice and the brain: Gradium speech, the voice agent and the judged contest notebook.",
+          "E-BRAIN — the memory: every fact keeps the quote that proves it, and a correction such as \"actually, make that five people\" is recorded as a replacement instead of a silent overwrite.",
+        ],
+      },
+      {
+        heading: "E-BRAIN: memory with evidence",
+        body: [
+          "E-BRAIN was first built for the SNH-AI-03 Hackathon 2026 as shared memory for AI coding agents. Claude Code and Codex read and write the same private workspace through six MCP tools (get_context, ask, get_evidence, submit, restore_history, save_history).",
+        ],
+        bullets: [
+          "Deterministic decisions: rule set mvp-1 decides accept, replace, modify, coexist, corroborate, reject, quarantine or dispute, with reasons in plain words and no model call.",
+          "Valid time and known time: you can ask what was true on a date, and what E-BRAIN knew then.",
+          "Forget removes content and refuses to store it again.",
+          "Tenant isolation through forced row-level security on 17 PostgreSQL tables; 26 of 26 live isolation checks and 84 of 84 live acceptance checks passed (6 Dec 2026).",
+        ],
       },
     ],
   },
